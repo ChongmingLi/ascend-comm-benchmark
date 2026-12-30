@@ -1,0 +1,50 @@
+{
+  "run_id": "p0-udma",
+  "adapter": "udma_perftest",
+  "adapter_options": {
+    "project_root": "shmem",
+    "ipport": "tcp://127.0.0.1:8768",
+    "gnpus": 2,
+    "first_npu": 0,
+    "first_pe": 0,
+    "prof_pe": 0,
+    "loop_count": 40,
+    "ub_size_kib": 16,
+    "shared_jetty": 0,
+    "timeout_s": 1800
+  },
+  "repos": {
+    "shmem": "shmem"
+  },
+  "measure": {
+    "repeats": 3,
+    "outer_warmup_rounds": 1
+  },
+  "isolation": {
+    "inter_case_sleep_s": 2,
+    "note": "baseline 与被测必须不同 shell / docker exec，间隔 >= 30 s；轮次间不得更换 payload"
+  },
+  "sweep": {
+    "min_bytes": 8,
+    "max_bytes": 268435456,
+    "factor": 2,
+    "operator": "P2P",
+    "ranks": 2,
+    "include_extra": true
+  },
+  "cases": [
+    {
+      "path": "UDMA",
+      "op": "put",
+      "dtypes": ["float"],
+      "ranks": [2],
+      "topology": "p2p",
+      "qp_counts": [1],
+      "modes": [
+        { "metric": "bw", "batch": 0 },
+        { "metric": "bw", "batch": 1 },
+        { "metric": "lat", "batch": 100 }
+      ]
+    }
+  ]
+}

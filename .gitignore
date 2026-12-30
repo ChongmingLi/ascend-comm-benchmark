@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/runs/
+/out/
+/a5-calibration/
+/a5-calibration-results*/
+/a5-calibration*.log
+/a5-calibration*.tar.gz*
+/remote/source/
+/remote/ccu/
+/remote/mte/
+/remote/serial/
+/remote/double/
+**/local.env
+.env

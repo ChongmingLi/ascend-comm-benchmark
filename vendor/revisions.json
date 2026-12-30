@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "hccl_api_test": "c4163a3c577e267ba61426004b316ec167b6b057",
+    "asc-comm": "f192bd81c128247ef3a5476aa9ce21c57884058f",
+    "shmem": "c6a1fff90385e044347ff921ec9db1a27c731d27"
+  },
+  "mpich": {
+    "version": "4.1.3",
+    "url": "https://www.mpich.org/static/downloads/4.1.3/mpich-4.1.3.tar.gz",
+    "sha256": "4a862d87bc95c3fc5a9a49365e5cc1b6c06d72da879475817011a11e0a1c68c2"
+  },
+  "nlohmann_json": {
+    "version": "3.11.3",
+    "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+  }
+}

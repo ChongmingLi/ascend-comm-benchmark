@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>通算融合通信性能标定 · 图表</title>
+<style>
+:root{color-scheme:light;--ink:#10273c;--muted:#4e6479;--border:#dbe4ec;--grid:#eaf0f5;--panel:#fff;--canvas:#f3f6fa;--blue:#1267a3;--green:#007d68;--amber:#a6590a;--purple:#7457a3;--red:#b73447;--neutral:#637787}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+.hero{background:#102f47;color:#f6fbff;border-bottom:4px solid #44c6b8}
+.wrap{width:min(1176px,100% - 48px);margin-inline:auto}
+.hero .wrap{padding:48px 0 33px}
+.kicker{font-size:12px;font-weight:750;letter-spacing:.17em;color:#9de4dd}
+h1{font-size:clamp(28px,4.7vw,49px);line-height:1.2;letter-spacing:-.035em;margin:12px 0 14px}
+.hero p{color:#d4e5f0;margin:0;font-size:15px;max-width:720px}
+nav{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:24px}
+a{color:#145e93;text-underline-offset:3px}nav a{color:#e4f6ff;text-decoration:none;border-bottom:1px solid #6790a9;padding:1px 0}
+main{padding:28px 0 60px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.metric,.card{background:var(--panel);border:1px solid var(--border);border-radius:13px}
+.metric{padding:14px 18px}
+.metric strong{font-size:25px;line-height:1.25;display:block;letter-spacing:-.025em}
+.metric span,.small{font-size:13px;color:var(--muted)}
+section{margin-top:33px;scroll-margin-top:14px}
+h2{font-size:clamp(21px,3vw,29px);line-height:1.25;letter-spacing:-.02em;margin:0 0 5px}
+.lead{color:var(--muted);margin:0 0 13px;max-width:960px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{min-width:0;padding:17px 18px 13px}
+.card + .card.wide{margin-top:14px}
+.card h3{font-size:17px;margin:0 0 4px;line-height:1.45}
+.card p{margin:0 0 8px}
+.head{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.controls{display:flex;gap:9px 12px;flex-wrap:wrap}
+label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+select{font:inherit;color:var(--ink);background:#f8fbfe;border:1px solid #b7c7d5;border-radius:7px;padding:5px 8px}
+select:focus-visible,a:focus-visible,svg [tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;font-size:12px;margin-top:7px;color:var(--muted);min-height:21px}
+.key{display:inline-flex;align-items:center;gap:5px}.key i{width:19px;border-top:3px solid var(--key);display:inline-block}.key.is-dash i{border-top-style:dashed}.key.is-dot i,.key.is-open i{width:8px;height:8px;border:1.5px solid var(--key);background:var(--key);border-radius:50%}.key.is-open i{background:white}
+.stage{position:relative;margin-top:4px}.stage svg{display:block;width:100%;overflow:visible}
+.axis{font-size:11px;fill:var(--muted)}.grid{stroke:var(--grid)}.domain{stroke:var(--border)}
+.series,.span{fill:none;stroke-linecap:round;stroke-linejoin:round}.point{cursor:crosshair}
+.tip{position:absolute;z-index:2;pointer-events:none;background:#122e42;color:white;padding:8px 10px;border-radius:7px;font-size:12px;max-width:min(250px,100%);white-space:pre-line;box-shadow:0 4px 12px #10273c30;line-height:1.45}
+.caption{color:var(--muted);font-size:12px;margin-top:8px!important}
+.callout{font-size:13px!important;color:#124c64;background:#edf7f8;padding:8px 10px;border-radius:7px;margin-top:9px!important}
+.status{width:100%;border-collapse:separate;border-spacing:3px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.status th{font-weight:650;color:var(--muted);padding:3px 1px}
+.status td{border-radius:4px;padding:4px;background:#eef2f6}
+.status .ok{background:#e4f3ec;color:#075c4a}.status .warn{background:#ffebcd;color:#783e00}.status .wait{color:#654d24;background:#faf0dd}
+footer{border-top:1px solid var(--border);padding:15px 0 27px;color:var(--muted);font-size:13px}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:calc(100% - 24px)}.hero .wrap{padding:28px 0 22px}.card{padding:12px 10px}.metric{padding:9px 7px}.metric strong{font-size:18px}.metric span{font-size:11px}section{margin-top:26px}}
+@media print{.wrap{width:100%}.hero .wrap{padding-top:15px}body{background:#fff}.controls{display:none}.card,.metrics{break-inside:avoid}section{margin-top:16px}nav{display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="kicker">ASCEND 950PR · 2026-12-30</div>
+<h1>通算融合通信性能标定</h1>
+<p>从四卡集合通信基线，到双卡大包复测、GM / UB 端点和 AIV 双缓冲。每组保留对应的计时口径与实验窗口。</p>
+<nav aria-label="图表目录"><a href="#baseline">规模曲线</a><a href="#launch">启动开销</a><a href="#large">CCU 大包</a><a href="#memory">GM / UB 端点</a><a href="#pipeline">流水排布</a><a href="02-calibration-interpretation.md">数据推理</a><a href="01-communication-calibration-report.md">报告原文</a></nav>
+</div></header>
+<main class="wrap">
+<div class="metrics" aria-label="关键实验规模">
+<div class="metric"><strong>200 个</strong><span>四卡规模扫描通过点</span></div>
+<div class="metric"><strong>2 组</strong><span>ACLNN 新复测三档完整配对</span></div>
+<div class="metric"><strong>48.4% / 17.4%</strong><span>1 MiB 双缓冲读 / 写耗时降幅</span></div>
+</div>
+<section id="baseline"><h2>01　四卡规模曲线</h2>
+<p class="lead">8 条曲线各 25 档，从 16 B 到 256 MiB。切换算子和指标可以看到小消息的时延平台、大消息的带宽爬升和尾部波动。</p>
+<div class="card wide">
+<div class="head"><h3>CCU Direct 与 AICPU_TS · 四卡 FP16</h3><div class="controls">
+<label>算子 <select id="op"><option value="alltoall">AllToAll</option><option value="allgather">AllGather</option><option value="allreduce">AllReduce</option><option value="alltoallv">等分 AllToAllV</option></select></label>
+<label>指标 <select id="baseMetric"><option value="4">原生 algBW</option><option value="1">平均时延</option><option value="3">p95 时延</option></select></label>
+<label>纵轴 <select id="baseAxis"><option value="auto">按指标调整</option><option value="linear">线性</option><option value="log">对数</option></select></label>
+</div></div>
+<div id="baseChart"></div>
+<p class="caption">横轴为原生逻辑数据量。AllGather 取每 rank 输出，AllReduce 取张量量，AllToAll / V 取含 self 的发送总量。CCU 与 AICPU 使用不同 CANN 环境。<a href="01-communication-calibration-report.md">计时口径与完整基线</a></p>
+</div></section>
+<section id="launch"><h2>02　启动开销与小消息时延</h2>
+<p class="lead">零预热首个完整操作与热态分开看。左图保留成功的独立任务，包括极端值。右图是双卡热态 AllToAll。</p>
+<div class="cards">
+<div class="card"><div class="head"><h3>四卡首发与热态</h3><div class="controls">
+<label>算子 <select id="coldOp"><option value="all_gather">AllGather</option><option value="all_reduce">AllReduce</option></select></label>
+<label>载荷 <select id="coldSize"><option value="4096">4 KiB</option><option value="1048576">1 MiB</option></select></label></div></div>
+<div id="coldChart"></div><p class="caption">浅点为独立任务，实点连接组中位数，纵轴为对数。失败 6/80，未画为零。<a href="../experiments/06-leadership-followup/raw/20261229-950pr-gap/first-hot-summary.csv">成功任务表</a></p></div>
+<div class="card"><h3>双卡热态小消息阶梯</h3><div id="startupChart"></div>
+<p class="caption">最慢 rank 口径。实点为组中位数，浅点为任务 p50。仅连接相邻且有数据的计划档。CCU 1/8 MiB 缺测，AICPU 按 5 档计划。<a href="../experiments/09-strict-redo/tables/jobs.csv">严格任务原表</a></p></div>
+</div></section>
+<section id="large"><h2>03　CCU 大包表现与掉速复现</h2>
+<p class="lead">Direct 与 ACLNN 各按自己的计时口径展示。实测重复点、窗口异常和未启动状态一起保留。</p>
+<div class="card wide"><div class="head"><h3>双卡 Direct AllToAll · 每档六次</h3>
+<label>指标 <select id="directMetric"><option value="2">最慢 rank algBW</option><option value="5">p95 时延</option></select></label></div>
+<div id="directChart"></div><p class="callout">128 MiB 的最差任务从降级窗口的 13.29 GB/s 收敛到严格窗口的 89.63 GB/s。严格窗口仍出现尾部波动。</p>
+<p class="caption">线为任务中位数，竖线为实测最小至最大，浅点为独立任务。<a href="../experiments/09-strict-redo/tables/jobs.csv">严格</a> · <a href="../experiments/08-degraded-main-sweep/tables/jobs.csv">降级</a></p>
+</div>
+<div class="cards" style="margin-top:14px">
+<div class="card"><h3>双卡 ACLNN ccu_sched AllToAll · 复测</h3><div id="followChart"></div>
+<table class="status" id="followStatus" aria-label="各重复和档位完成状态"></table>
+<p class="caption">单位 GB/s。† 结束快照卡 0 为 63%，缺测为未通过空闲检查。灰色虚线为 03:10 历史批次，完整三档为第 3、5 组。<a href="../experiments/10-report-followup/README.md">复测证据</a></p></div>
+<div class="card"><h3>历史四卡 Direct AllToAll · 三个时段</h3><div id="historyChart"></div>
+<p class="callout">12-28 b 的 128 MiB 较 64 MiB 下降约 52%。另一时段同一规模区间上涨约 1.9%。</p>
+<p class="caption">原生 rank 0 algBW。三批二进制哈希相同。当前严格四卡专项仍缺测。<a href="../cross-repo/09-calibration-design.md">四卡数据索引</a></p></div>
+</div>
+<div class="card wide"><h3>双卡 Direct · 大包算子补充</h3><div id="opsChart"></div>
+<p class="caption">8/18 个任务通过，其余未获窗口。算子各有自己的逻辑字节定义，GB/s 适合看各算子的规模趋势。<a href="../experiments/08-ccu-a5-degradation/raw/r0310/r0310-ops-d02/jobs.csv">任务原表</a></p></div>
+</section>
+<section id="memory"><h2>04　GM / UB 端点</h2>
+<p class="lead">SHMEM MTE · 双卡 0、2 · 单 AIV。每格为两次独立任务，32 KiB 下 Get 与 Put 的耗时分别少约 14.2% 和 16.4%。</p>
+<div class="card wide"><div class="head"><h3>MTE 单向搬运 · GM↔GM 对照</h3><div class="controls">
+<label>方向 <select id="memOp"><option value="get">Get · 改目的端</option><option value="put">Put · 改源端</option></select></label>
+<label>指标 <select id="memMetric"><option value="3">摊销时延</option><option value="5">有效带宽</option></select></label>
+</div></div><div id="memChart"></div>
+<p class="caption">实点为两轮均值，浅点为单轮。计时包含完成等待。UB 预填、回存和后续算子消费另有计时边界。<a href="../experiments/09-strict-redo/tables/endpoints.csv">端点原表</a></p>
+</div></section>
+<section id="pipeline"><h2>05　AIV 流水排布</h2>
+<p class="lead">双卡 0、2，单 AIV、32 KiB tile。每档两个执行顺序。1 MiB 时，预取双槽对读的收益更明显。</p>
+<div class="cards">
+<div class="card"><h3>远端读 · 串行与双槽</h3><div id="pipeRead"></div><p class="callout">1 MiB　55.90 → 28.83 µs</p></div>
+<div class="card"><h3>远端写 · 串行与双槽</h3><div id="pipeWrite"></div><p class="callout">1 MiB　56.95 → 47.05 µs</p></div>
+</div>
+<p class="caption">实点为两个顺序的平均值，浅点为每次独立任务。窗口覆盖搬运与等待。Triton 算子内的 AIV 资源和同步成本仍待标定。<a href="../experiments/09-strict-redo/tables/pipeline.csv">流水原表</a> · <a href="../cross-repo/09-calibration-design.md">Triton 对照方案</a></p>
+</section></main>
+<footer><div class="wrap">数据来源为 Distribution 实验归档。无需联网，图表支持鼠标悬停、触屏点击和键盘逐点查看。<a href="01-communication-calibration-report.md">返回报告</a></div></footer>
+<script id="benchmark-data" type="application/json">___BENCHMARK_DATA___</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("benchmark-data").textContent);
+const $=s=>document.getElementById(s);
+const palette=["#1267a3","#a6590a","#007d68","#7457a3","#b73447","#637787"];
+const bytes=b=>b>=1048576?b/1048576+" MiB":b>=1024?b/1024+" KiB":b+" B";
+const num=v=>new Intl.NumberFormat("zh-CN",{maximumFractionDigits:v<1?4:v<10?3:2}).format(v);
+const median=a=>{const b=[...a].sort((x,y)=>x-y),m=(b.length-1)/2;return (b[Math.floor(m)]+b[Math.ceil(m)])/2};
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const unique=a=>[...new Set(a)].sort((x,y)=>x-y);
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs={},txt){
+  const e=document.createElementNS(NS,tag);
+  for(const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
+  if(txt!==undefined)e.textContent=txt;
+  return e;
+}
+function yTicks(min,max,log){
+  if(log){const a=[];for(let n=Math.ceil(Math.log10(min));n<=Math.floor(Math.log10(max)+1e-8);n++)a.push(10**n);return a}
+  const step=(max-min)/5, mag=10**Math.floor(Math.log10(step));
+  const inc=([1,2,2.5,5,10].find(x=>x*mag>=step)||10)*mag;
+  const a=[];for(let n=0;n*inc<=max+1e-8;n++)a.push(n*inc);
+  return a;
+}
+function chart(id, cfg){
+  const target=$(id);
+  target.replaceChildren();
+  const legend=document.createElement("div");legend.className="legend";
+  const entries=cfg.legend||cfg.series.map(g=>[g.name,g.color,g.dash?"dash":""]);
+  for(const [label,color,shape] of entries){
+    const k=document.createElement("span");k.className="key"+(shape?" is-"+shape:"");k.style.setProperty("--key",color);
+    k.append(document.createElement("i"),document.createTextNode(label));legend.append(k);
+  }
+  target.append(legend);
+  const stage=document.createElement("div");stage.className="stage";target.append(stage);
+  const info=document.createElement("div");info.className="tip";info.hidden=true;
+  const w=Math.max(220,Math.round(stage.getBoundingClientRect().width)),h=cfg.height||(w<430?255:278);
+  const margin={top:34,bottom:42,left:w<400?53:65,right:18};
+  const pw=w-margin.left-margin.right, ph=h-margin.top-margin.bottom;
+  const all=cfg.series.flatMap(g=>g.points.filter(p=>p&&p.y!=null).flatMap(p=>[p.y,...(p.range||[]),...(p.samples||[]).map(s=>s.y)]));
+  const log=!!cfg.log;
+  const min=log?10**Math.floor(Math.log10(Math.min(...all))):0;
+  const max=log?10**Math.ceil(Math.log10(Math.max(...all)*1.03)):Math.max(...all)*1.11;
+  const y=v=>margin.top+ph*(1-(log?(Math.log10(v)-Math.log10(min))/(Math.log10(max)-Math.log10(min)):(v-min)/(max-min)));
+  const ticks=cfg.x, start=ticks[0], end=ticks[ticks.length-1];
+  const x=v=>margin.left+pw*(cfg.category?(ticks.indexOf(v)+.5)/ticks.length:
+    cfg.logX?(Math.log2(v)-Math.log2(start))/(Math.log2(end)-Math.log2(start)):(v-start)/(end-start));
+  const svg=el("svg",{viewBox:"0 0 "+w+" "+h,height:h,role:"group","aria-label":cfg.access});
+  stage.prepend(svg);stage.append(info);
+  for(const v of yTicks(min,max,log)){
+    const py=y(v);
+    svg.append(el("line",{x1:margin.left,x2:w-margin.right,y1:py,y2:py,class:"grid"}));
+    svg.append(el("text",{x:margin.left-8,y:py+4,"text-anchor":"end",class:"axis"},num(v)));
+  }
+  svg.append(el("text",{x:margin.left,y:15,class:"axis"},cfg.unit+(log?" · 对数":"")));
+  svg.append(el("line",{x1:margin.left,x2:w-margin.right,y1:h-margin.bottom,y2:h-margin.bottom,class:"domain"}));
+  const xTicks=cfg.labels||ticks;
+  let last=-Infinity;
+  for(const [i,v] of xTicks.entries()){
+    const xp=x(v);
+    if(i!==0&&i!==xTicks.length-1&&(xp-last<(w<470?61:65)||x(xTicks.at(-1))-xp<(w<470?59:65)))continue;
+    const align=xp> w-57?"end":xp<66?"start":"middle";
+    svg.append(el("text",{x:xp,y:h-margin.bottom+20,"text-anchor":align,class:"axis"},cfg.format?cfg.format(v):bytes(v)));
+    last=xp;
+  }
+  svg.append(el("text",{x:w-margin.right,y:h-4,"text-anchor":"end",class:"axis"},cfg.xName||"数据量"));
+  const hide=()=>{info.hidden=true};
+  let pinned=null;
+  const show=(mark,px,py,txt)=>{
+    info.textContent=txt;info.hidden=false;
+    info.style.left=Math.min(Math.max(0,px+9),Math.max(0,w-info.offsetWidth-3))+"px";
+    info.style.top=Math.min(Math.max(0,py+9),Math.max(0,h-info.offsetHeight))+"px";
+  };
+  function dot(group,px,py,txt,{sample=false,open=false}={}){
+    const mark=el("circle",{cx:px,cy:py,r:sample?3:4.5,fill:open?"white":group.color,
+      opacity:sample?.42:1,stroke:group.color,"stroke-width":open?2:0,class:"point"});
+    const t=el("title",{},txt.replaceAll("\n"," · "));mark.append(t);
+    if(!sample){mark.setAttribute("tabindex","0");mark.setAttribute("aria-label",txt.replaceAll("\n"," · "));}
+    mark.addEventListener("pointerenter",()=>{if(!pinned)show(mark,px,py,txt)});
+    mark.addEventListener("pointerleave",()=>{if(!pinned&&document.activeElement!==mark)hide()});
+    mark.addEventListener("focus",()=>show(mark,px,py,txt));
+    mark.addEventListener("blur",()=>{if(!pinned)hide()});
+    mark.addEventListener("click",e=>{e.stopPropagation();pinned=pinned===mark?null:mark;if(pinned)show(mark,px,py,txt);else hide()});
+    mark.addEventListener("keydown",e=>{if(e.key==="Escape"){pinned=null;hide()}});
+    svg.append(mark);
+  }
+  svg.addEventListener("click",()=>{pinned=null;hide()});
+  const at=(p,g)=>x(p.x)+(g.offset||0);
+  for(const g of cfg.series){
+    let draw="",move=true;
+    for(const p of g.points){
+      if(!p||p.y==null){move=true;continue;}
+      const xp=at(p,g),yp=y(p.y);
+      if(p.range){svg.append(el("line",{x1:xp,x2:xp,y1:y(p.range[0]),y2:y(p.range[1]),stroke:g.color,"stroke-width":2,opacity:.38}));}
+      draw+=(move?"M":"L")+xp+" "+yp+" ";move=false;
+    }
+    if(g.line!==false)svg.append(el("path",{d:draw,stroke:g.color,"stroke-width":g.width||2.2,"stroke-dasharray":g.dash||"",opacity:g.opacity||1,class:"series"}));
+  }
+  for(const g of cfg.series)for(const p of g.points){
+    if(!p||p.y==null)continue;
+    const px=at(p,g), display=cfg.format?cfg.format(p.x):bytes(p.x);
+    for(const [i,s] of (p.samples||[]).entries()){
+      const jitter=(i-(p.samples.length-1)/2)*Math.min(5,(pw/cfg.x.length)/9);
+      dot(g,px+jitter,y(s.y),g.name+" · "+display+"\n"+num(s.y)+" "+cfg.unit+"\n"+s.text,{sample:true});
+    }
+    dot(g,px,y(p.y),g.name+" · "+display+"\n"+num(p.y)+" "+cfg.unit+(p.text?"\n"+p.text:""),{open:p.open||g.open});
+  }
+}
+const s=(name,color,points,extra={})=>({name,color,points,...extra});
+const p=(x,y,text)=>({x,y,text});
+const pair=(rs,xKey,yKey,reduce,text)=>unique(rs.map(r=>r[xKey])).map(x=>{
+  const a=rs.filter(r=>r[xKey]===x),vs=a.map(r=>r[yKey]);
+  return {x,y:reduce(vs),range:[Math.min(...vs),Math.max(...vs)],samples:a.map(r=>({y:r[yKey],text:text(r)})),
+          text:a.length+" 个任务 · 范围 "+num(Math.min(...vs))+"–"+num(Math.max(...vs))};
+});
+function base(){
+  const g=data.baseline[$("op").value], m=+$("baseMetric").value, unit=m===4?"GB/s":"µs";
+  const axis=$("baseAxis").value;
+  const series=Object.entries(g).map(([k,a])=>s(k==="ccu-direct"?"CCU Direct":"AICPU_TS",k==="ccu-direct"?palette[0]:palette[1],
+    a.map(r=>p(r[0],r[m],"均值 "+num(r[1])+" µs · p95 "+num(r[3])+" µs\n原生 algBW "+num(r[4])+" GB/s")),
+    {dash:k==="ccu-direct"?"":"6 4"}));
+  const x=Object.values(g)[0].map(r=>r[0]);
+  chart("baseChart",{x,labels:x.filter((v,i)=>i%3===0),logX:true,
+      log:axis==="log"||(axis==="auto"&&m!==4),unit,series,height:310,access:"四卡原生规模曲线"});
+}
+function cold(){
+  const series=["ccu-direct","aicpu-ts"].map((k,i)=>s(i?"AICPU_TS":"CCU Direct",palette[i],["hot","first"].map((state,j)=>{
+    const a=data.cold.filter(r=>r[0]===k&&r[1]===$("coldOp").value&&r[2]===+$("coldSize").value&&r[3]===state);
+    return {x:j,y:median(a.map(r=>r[5])),text:"任务中位数 · "+a.length+"/5 通过",samples:a.map(r=>({y:r[5],text:"重复 "+r[4]})),open:j===0};
+  }),{offset:i?9:-9,dash:i?"6 4":""}));
+  chart("coldChart",{x:[0,1],category:true,format:x=>x?"零预热首发":"热态",xName:"独立任务",unit:"µs",log:true,series,access:"四卡首发及热态"});
+}
+function startup(){
+  const plans=[[4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384],[4,64,1024,4096,16384]];
+  const series=["mc2_ccu_direct","aicpu_ts"].map((k,i)=>{
+    const m=new Map(pair(data.startup[k],0,4,median,r=>"重复 "+r[1]).map(r=>[r.x,r]));
+    return s(i?"AICPU_TS":"CCU Direct",palette[i],plans[i].map(x=>m.get(x*1024)||null),{dash:i?"6 4":""});
+  });
+  chart("startupChart",{x:plans[0].map(x=>x*1024),labels:[4,32,256,2048,16384].map(x=>1024*x),logX:true,log:true,unit:"µs",series,access:"双卡热态小包 p50"});
+}
+function direct(){
+  const m=+$("directMetric").value;
+  const series=Object.entries(data.direct).map(([k,a],i)=>s(k+"门槛",i?palette[1]:palette[0],
+    pair(a,0,m,median,r=>"重复 "+r[1]+" · "+r[7]),{dash:i?"6 4":"",offset:i?4:-4}));
+  chart("directChart",{x:unique(data.direct["严格"].map(r=>r[0])),log:m!==2,unit:m===2?"GB/s":"µs",series,height:299,access:"双卡 Direct 严格与降级对照"});
+}
+const largeSizes=[64,128,256].map(x=>x*1048576);
+function follow(){
+  const historical=s("03:10 历史批次",palette[5],data.prior.map(r=>p(r[0],r[4],"原生 p95 "+num(r[3])+" µs")),{dash:"5 4",opacity:.8});
+  const series=[historical,...[3,5].map((rep,i)=>s("复测第 "+rep+" 组",i?palette[2]:palette[0],
+    largeSizes.map(x=>{
+      const r=data.follow.find(t=>t[0]===rep&&t[1]===x);
+      return r?p(x,r[2],"p95 "+num(r[3])+" µs · 前后快照符合门槛"):null;
+    }),{offset:i?4:-4,dash:i?"5 4":""})),
+    s("其余通过点",palette[3],data.follow.filter(r=>r[0]!==3&&r[0]!==5).map(r=>({...p(r[1],r[2],
+      "第 "+r[0]+" 组 · p95 "+num(r[3])+" µs\n"+(r[4]?"前后快照符合门槛":"卡 0 结束时利用率 63%")),open:true})),{line:false,open:true,offset:12})];
+  chart("followChart",{x:largeSizes,series,unit:"GB/s",access:"双卡 ACLNN 原生带宽"});
+  const table=$("followStatus");
+  const th=document.createElement("thead"), tb=document.createElement("tbody");table.replaceChildren(th,tb);
+  const header=th.insertRow();
+  for(const k of ["重复",...largeSizes.map(bytes)]){const e=document.createElement("th");e.scope="col";e.textContent=k;header.append(e);}
+  for(let i=1;i<=6;i++){
+    const tr=tb.insertRow(), label=document.createElement("th");label.scope="row";label.textContent=i;tr.append(label);
+    for(const b of largeSizes){
+      const r=data.follow.find(a=>a[0]===i&&a[1]===b), st=data.statuses.find(a=>a[0]===i&&a[1]===b);
+      const td=tr.insertCell();td.textContent=r? r[2].toFixed(2)+(r[4]?"":"†"):st?"缺测":"未启动";
+      if(r)td.className=r[4]?"ok":"warn";else if(st)td.className="wait";
+    }
+  }
+}
+function history(){
+  const series=Object.entries(data.history).map(([k,a],i)=>s(k,palette[[5,1,0][i]],a.map(r=>p(r[0],r[4],"p95 "+num(r[3])+" µs")),{dash:["3 4","7 4",""][i]}));
+  chart("historyChart",{x:largeSizes,unit:"GB/s",series,access:"历史四卡原生算法带宽"});
+}
+function ops(){
+  const series=["AllGather","AllReduce","AllToAllV"].map((k,i)=>{
+    const a=pair(data.ops.filter(r=>r[0]===k),1,3,median,r=>"重复 "+r[2]);
+    return s(k,palette[i],largeSizes.map(x=>a.find(r=>r.x===x)||null),{offset:(i-1)*5,dash:i?"5 4":""});
+  });
+  chart("opsChart",{x:largeSizes,unit:"GB/s",series,height:230,access:"双卡算子大包补充"});
+}
+function mem(){
+  const name=$("memOp").value,m=+$("memMetric").value;
+  const all=data.endpoints.filter(r=>r[0]===name), x=unique(all.map(r=>r[2]));
+  const series=["GM→GM",name==="get"?"GM→UB":"UB→GM"].map((k,i)=>s(k,palette[i?2:5],
+    pair(all.filter(r=>r[1]===k),2,m,mean,r=>r[4]),{dash:i?"":"5 4",offset:i?3:-3}));
+  chart("memChart",{x,logX:true,unit:m===3?"µs":"GB/s",series,access:"MTE 搬运端点曲线"});
+}
+function pipe(id,op){
+  const all=data.pipeline.filter(r=>r[0]===op),x=unique(all.map(r=>r[2]));
+  const series=["serial","double"].map((k,i)=>s(i?"双槽":"串行",palette[i?2:5],
+    pair(all.filter(r=>r[1]===k),2,3,mean,r=>"顺序 "+r[4]),{dash:i?"":"6 4",offset:i?3:-3}));
+  chart(id,{x,logX:true,unit:"µs",series,access:(op==="read"?"远端读":"远端写")+"流水曲线"});
+}
+function render(){
+  base();cold();startup();direct();follow();history();ops();mem();pipe("pipeRead","read");pipe("pipeWrite","write");
+  document.documentElement.dataset.charts="ready";
+}
+for(const [ids,f] of [[["op","baseMetric","baseAxis"],base],[["coldOp","coldSize"],cold],[["directMetric"],direct],[["memOp","memMetric"],mem]])
+  for(const id of ids)$(id).addEventListener("change",f);
+let timer;
+window.addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(render,90)});
+render();
+</script>
+</body>
+</html>

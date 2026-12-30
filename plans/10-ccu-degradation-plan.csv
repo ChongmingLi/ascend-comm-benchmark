@@ -1,0 +1,107 @@
+phase,devices_in_rank_order,ranks,operator,backend,launch_path,expansion_mode,dtype,request_bytes_per_rank,expected_bytes_per_peer,expected_remote_send_bytes_per_rank,fixed_rank_mib,fixed_peer_mib,fixed_remote_mib,warmup,iters,independent_jobs,gate,block_dim,status,note
+p1_repro,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,16777216,50331648,64,16,,10,20,6,1,1,planned,四卡主比较；128/64 为主比较，256/64 为持续性验证
+p1_repro,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,83886080,20971520,62914560,,,,10,20,6,1,1,planned,四卡主比较；128/64 为主比较，256/64 为持续性验证
+p1_repro,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,100663296,25165824,75497472,,,,10,20,6,1,1,planned,四卡主比较；128/64 为主比较，256/64 为持续性验证
+p1_repro,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,117440512,29360128,88080384,,,,10,20,6,1,1,planned,四卡主比较；128/64 为主比较，256/64 为持续性验证
+p1_repro,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,128,32,,10,20,6,1,1,planned,四卡主比较；128/64 为主比较，256/64 为持续性验证
+p1_repro,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,50331648,150994944,,,,10,20,6,1,1,planned,四卡主比较；128/64 为主比较，256/64 为持续性验证
+p1_repro,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,67108864,201326592,256,64,,10,20,6,1,1,planned,四卡主比较；128/64 为主比较，256/64 为持续性验证
+p1_repro,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,33554432,16777216,16777216,,16,,10,20,6,1,1,planned,双卡对照
+p1_repro,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,33554432,33554432,64,32,,10,20,6,1,1,planned,双卡对照
+p1_repro,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,83886080,41943040,41943040,,,,10,20,6,1,1,planned,双卡对照
+p1_repro,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,100663296,50331648,50331648,,,,10,20,6,1,1,planned,双卡对照
+p1_repro,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,117440512,58720256,58720256,,,,10,20,6,1,1,planned,双卡对照
+p1_repro,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,128,64,,10,20,6,1,1,planned,双卡对照
+p1_repro,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,100663296,100663296,,,,10,20,6,1,1,planned,双卡对照
+p1_repro,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,134217728,134217728,256,128,,10,20,6,1,1,planned,双卡对照
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,1024,256,768,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,4096,1024,3072,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,16384,4096,12288,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,65536,16384,49152,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,262144,65536,196608,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,1048576,262144,786432,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,4194304,1048576,3145728,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,16777216,4194304,12582912,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_ladder,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,33554432,8388608,25165824,,,,10,20,2,1,1,planned,小包到 32 MiB 阶梯
+p2_size_probe,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,536870912,134217728,402653184,,,,10,20,1,1,1,probe,探测档；资源不足记 resource_insufficient，不得记为低带宽
+p2_size_probe,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,1073741824,268435456,805306368,,,,10,20,1,1,1,probe,探测档；资源不足记 resource_insufficient，不得记为低带宽
+p2_ranks_fixed_peer,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,2097152,1048576,1048576,,1,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_peer,0|2|3,3,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,3145728,1048576,2097152,,1,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_peer,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,4194304,1048576,3145728,,1,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_peer,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,,64,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_peer,0|2|3,3,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,67108864,134217728,,64,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_peer,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,67108864,201326592,,64,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_peer,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,536870912,268435456,268435456,,256,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_peer,0|2|3,3,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,805306368,268435456,536870912,,256,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_peer,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,1073741824,268435456,805306368,,256,,10,20,3,1,1,planned,固定每 peer 字节
+p2_ranks_fixed_rank,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,12582912,6291456,6291456,12,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_rank,0|2|3,3,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,12582912,4194304,8388608,12,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_rank,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,12582912,3145728,9437184,12,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_rank,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,100663296,100663296,192,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_rank,0|2|3,3,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,67108864,134217728,192,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_rank,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,50331648,150994944,192,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_rank,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,805306368,402653184,402653184,768,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_rank,0|2|3,3,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,805306368,268435456,536870912,768,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_rank,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,805306368,201326592,603979776,768,,,10,20,3,1,1,planned,固定单 rank 输入字节（可被 2/3/4 整除）
+p2_ranks_fixed_remote,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,100663296,100663296,,,96,10,20,3,1,1,planned,固定每 rank 远端发送量 96 MiB
+p2_ranks_fixed_remote,0|2|3,3,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,150994944,50331648,100663296,,,96,10,20,3,1,1,planned,固定每 rank 远端发送量 96 MiB
+p2_ranks_fixed_remote,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,,,96,10,20,3,1,1,planned,固定每 rank 远端发送量 96 MiB
+p2_ops,0|1|2|3,4,AllGather,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,67108864,201326592,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,AllGather,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,134217728,402653184,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,AllGather,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,268435456,805306368,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,AllReduce,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,,,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,AllReduce,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,,,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,AllReduce,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,,,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,ReduceScatter,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,16777216,50331648,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,ReduceScatter,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,ReduceScatter,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,67108864,201326592,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,16777216,50331648,,,,10,20,2,1,1,see_09_plan,已在 09 清单中，勿重复执行
+p2_ops,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,,,,10,20,2,1,1,see_09_plan,已在 09 清单中，勿重复执行
+p2_ops,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,67108864,201326592,,,,10,20,2,1,1,see_09_plan,已在 09 清单中，勿重复执行
+p2_ops,0|1|2|3,4,AllToAllV,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,16777216,50331648,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,AllToAllV,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,,,,10,20,2,1,1,planned,四卡算子对比
+p2_ops,0|1|2|3,4,AllToAllV,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,67108864,201326592,,,,10,20,2,1,1,planned,四卡算子对比
+e1_mode,0|1|2|3,4,AllToAll,aclnn_ccu,aclnn_custom_op,ccu_sched,fp16,67108864,16777216,50331648,,,,10,20,3,,,needs_harness_extension,需 custom_op_ccu 安装 + topo 文件 + msprof；模式证据必须落盘
+e1_mode,0|1|2|3,4,AllToAll,aclnn_ccu,aclnn_custom_op,ccu_sched,fp16,134217728,33554432,100663296,,,,10,20,3,,,needs_harness_extension,需 custom_op_ccu 安装 + topo 文件 + msprof；模式证据必须落盘
+e1_mode,0|1|2|3,4,AllToAll,aclnn_ccu,aclnn_custom_op,ccu_sched,fp16,268435456,67108864,201326592,,,,10,20,3,,,needs_harness_extension,需 custom_op_ccu 安装 + topo 文件 + msprof；模式证据必须落盘
+e1_mode,0|1|2|3,4,AllToAll,aclnn_ccu,aclnn_custom_op,ccu_ms,fp16,67108864,16777216,50331648,,,,10,20,3,,,needs_harness_extension,需 custom_op_ccu 安装 + topo 文件 + msprof；模式证据必须落盘
+e1_mode,0|1|2|3,4,AllToAll,aclnn_ccu,aclnn_custom_op,ccu_ms,fp16,134217728,33554432,100663296,,,,10,20,3,,,needs_harness_extension,需 custom_op_ccu 安装 + topo 文件 + msprof；模式证据必须落盘
+e1_mode,0|1|2|3,4,AllToAll,aclnn_ccu,aclnn_custom_op,ccu_ms,fp16,268435456,67108864,201326592,,,,10,20,3,,,needs_harness_extension,需 custom_op_ccu 安装 + topo 文件 + msprof；模式证据必须落盘
+e1_mode_control,0|1|2|3,4,AllToAll,aicpu_ts,aclnn_custom_op,aicpu_ts,fp16,67108864,16777216,50331648,,,,10,20,3,,,planned,AICPU_TS 环境对照
+e1_mode_control,0|1|2|3,4,AllToAll,aicpu_ts,aclnn_custom_op,aicpu_ts,fp16,134217728,33554432,100663296,,,,10,20,3,,,planned,AICPU_TS 环境对照
+e1_mode_control,0|1|2|3,4,AllToAll,aicpu_ts,aclnn_custom_op,aicpu_ts,fp16,268435456,67108864,201326592,,,,10,20,3,,,planned,AICPU_TS 环境对照
+e2_res_boundary,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,100663296,100663296,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,134217728,134217728,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,402653184,201326592,201326592,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,536870912,268435456,268435456,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,805306368,402653184,402653184,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,1073741824,536870912,536870912,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,201326592,50331648,150994944,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,67108864,201326592,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,402653184,100663296,301989888,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,536870912,134217728,402653184,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,805306368,201326592,603979776,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e2_res_boundary,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,1073741824,268435456,805306368,,,,10,20,1,1,1,probe,记录 CheckOpResSufficient 返回值与失败阶段
+e3_hbm_ub,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,,,,10,20,3,1,1,planned,场景 A_pure_comm；B/C 需新建可控负载并标定实际资源占用
+e3_hbm_ub,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,,,,10,20,3,1,1,blocked_new_capability,场景 B_comm_plus_compute；B/C 需新建可控负载并标定实际资源占用
+e3_hbm_ub,0|1|2|3,4,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,33554432,100663296,,,,10,20,3,1,1,blocked_new_capability,场景 C_comm_plus_hbm；B/C 需新建可控负载并标定实际资源占用
+e4_pairs,0|1,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,33554432,33554432,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,0|1,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,0|1,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,134217728,134217728,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,33554432,33554432,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,0|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,134217728,134217728,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,0|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,33554432,33554432,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,0|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,0|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,134217728,134217728,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,1|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,33554432,33554432,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,1|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,1|2,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,134217728,134217728,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,1|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,33554432,33554432,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,1|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,1|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,134217728,134217728,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,2|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,67108864,33554432,33554432,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,2|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,134217728,67108864,67108864,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行
+e4_pairs,2|3,2,AllToAll,mc2_ccu_direct,mc2_direct,ccu_sched,fp16,268435456,134217728,134217728,,,,10,20,1,1,1,see_09_plan,与 09 清单 pair_control 相同，勿重复执行

@@ -1,0 +1,5 @@
+package=hccl_api_test
+feature_version=0.1.0
+mode=ccu
+operator=@HCCL_API_TEST_PACKAGE_OPERATOR@
+algorithm=@HCCL_API_TEST_PACKAGE_ALGORITHM@

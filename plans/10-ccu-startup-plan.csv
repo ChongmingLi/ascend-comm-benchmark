@@ -1,0 +1,14 @@
+phase,devices_in_rank_order,ranks,operator,backend,dtype,request_bytes_per_rank,expected_bytes_per_peer,expected_remote_send_bytes_per_rank,fixed_rank_mib,fixed_peer_mib,warmup,iters,independent_jobs,gate,block_dim,status
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,4096,2048,2048,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,8192,4096,4096,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,16384,8192,8192,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,32768,16384,16384,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,65536,32768,32768,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,131072,65536,65536,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,262144,131072,131072,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,524288,262144,262144,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,1048576,524288,524288,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,2097152,1048576,1048576,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,4194304,2097152,2097152,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,8388608,4194304,4194304,,,10,20,3,1,1,planned
+startup,0|2,2,AllToAll,mc2_ccu_direct,fp16,16777216,8388608,8388608,,,10,20,3,1,1,planned

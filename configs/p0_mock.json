@@ -1,0 +1,43 @@
+{
+  "run_id": "p0-mock",
+  "adapter": "mock",
+  "adapter_options": {
+    "loop_count": 40,
+    "ub_size_kib": 16,
+    "prof_pe": 0
+  },
+  "repos": {
+    "shmem": "shmem"
+  },
+  "measure": {
+    "repeats": 3,
+    "outer_warmup_rounds": 1
+  },
+  "isolation": {
+    "inter_case_sleep_s": 0,
+    "note": "mock 链路验证不做隔离；真实实验需 baseline 与被测不同 shell 且间隔 >= 30 s"
+  },
+  "sweep": {
+    "min_bytes": 8,
+    "max_bytes": 1048576,
+    "factor": 2,
+    "operator": "P2P",
+    "ranks": 2,
+    "include_extra": true
+  },
+  "cases": [
+    {
+      "path": "UDMA",
+      "op": "put",
+      "dtypes": ["float"],
+      "ranks": [2],
+      "topology": "p2p",
+      "qp_counts": [1],
+      "modes": [
+        { "metric": "bw", "batch": 0 },
+        { "metric": "bw", "batch": 1 },
+        { "metric": "lat", "batch": 100 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+phase,devices_in_rank_order,ranks,operator,backend,dtype,request_bytes_per_rank,expected_bytes_per_peer,expected_remote_send_bytes_per_rank,fixed_rank_mib,fixed_peer_mib,warmup,iters,independent_jobs,gate,block_dim,status
+startup_aicpu,0|2,2,AllToAll,aicpu_ts,fp16,4096,2048,2048,,,10,20,3,,,planned
+startup_aicpu,0|2,2,AllToAll,aicpu_ts,fp16,65536,32768,32768,,,10,20,3,,,planned
+startup_aicpu,0|2,2,AllToAll,aicpu_ts,fp16,1048576,524288,524288,,,10,20,3,,,planned
+startup_aicpu,0|2,2,AllToAll,aicpu_ts,fp16,4194304,2097152,2097152,,,10,20,3,,,planned
+startup_aicpu,0|2,2,AllToAll,aicpu_ts,fp16,16777216,8388608,8388608,,,10,20,3,,,planned
